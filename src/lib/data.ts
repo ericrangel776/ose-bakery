@@ -3,6 +3,7 @@
 // (db/schema.sql), these become rows from product / product_variant / etc.
 import type {
   Allergen,
+  ProductType,
   BoxFlavor,
   CateringIdea,
   Category,
@@ -538,3 +539,21 @@ export const ALLERGEN_LABELS: Record<Allergen, string> = {
   gluten: "Gluten",
   soy: "Soy",
 };
+
+/** Shop "Dessert type" filter options (also the admin Type select). */
+export const PRODUCT_TYPES: { key: ProductType; label: string }[] = [
+  { key: "cookies", label: "Cookies" },
+  { key: "cupcakes", label: "Cupcakes" },
+  { key: "cakes", label: "Cakes" },
+  { key: "kits", label: "Baking kits" },
+  { key: "supplies", label: "Supplies" },
+];
+
+/** Shop "Flavor" chips (also the admin Flavor select). Keys match Product.flavor. */
+export const FLAVORS: { key: string; label: string }[] = [
+  { key: "chocolate", label: "Chocolate" },
+  { key: "vanilla", label: "Vanilla" },
+  { key: "strawberry", label: "Strawberry" },
+  { key: "redvelvet", label: "Red velvet" },
+  { key: "cinnamon", label: "Cinnamon" },
+];
