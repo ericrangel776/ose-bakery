@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import ScreenStub from "@/components/ScreenStub";
+import CheckoutView from "@/components/checkout/CheckoutView";
 
 export const metadata: Metadata = { title: "Checkout" };
 
 export default function CheckoutPage() {
-  return <ScreenStub title="Checkout" source="vg() — steps Cart → Details → Payment → Done" />;
+  return <CheckoutView />;
 }

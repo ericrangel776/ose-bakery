@@ -575,3 +575,9 @@ export const CAKE_SIZES: { label: string; serves: string; factor: number }[] = [
 export const PAIRINGS: Record<string, string[]> = {
   "strawberry-layer-cake": ["birthday-cupcakes", "rainbow-sprinkle-jar", "chocolate-chip-cookies"],
 };
+
+/** Sales tax shown in the cart and checkout (estimate; recalculated server-side later). */
+export const TAX_RATE = 0.0825;
+
+/** Flat local-delivery fee charged at checkout. */
+export const DELIVERY_FEE = 6.99;

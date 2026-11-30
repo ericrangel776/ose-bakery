@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import ScreenStub from "@/components/ScreenStub";
+import CartView from "@/components/cart/CartView";
 
 export const metadata: Metadata = { title: "Cart" };
 
 export default function CartPage() {
-  return <ScreenStub title="Cart" source="jg() (tax rate xg = 0.0825)" />;
+  return <CartView />;
 }

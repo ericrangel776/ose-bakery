@@ -104,6 +104,7 @@ export interface OrderItem {
   sub?: string;
   qty: number;
   unitPrice: number;
+  img?: string;
 }
 
 export interface Order {

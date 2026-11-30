@@ -40,8 +40,8 @@ Line numbers are in `reference/prototype-app.js`.
 | `/shop` | `ag` 2300 (filters `lu` 2294) | done (`src/components/shop/ShopBrowser.tsx`; type/flavor labels `PRODUCT_TYPES`/`FLAVORS` in `data.ts`) |
 | `/product/[id]` | `ug` 2539, `cg` 2569 (`og` 2532) | done (`src/components/product/ProductView.tsx`; cake sizes `CAKE_SIZES` + `cakePrice()`, 10"–14" reconstructed) |
 | `/build` (unique feature) | `pg` 2940 → `hg` 2945, `mg` 3282; builder hook `Wd` 1387; templates `bi` 1344 | done (`src/components/build/BoxBuilder.tsx`, logic in `src/lib/box.ts`) |
-| `/cart` | `jg` 4207 (tax `xg` = 0.0825) | todo |
-| `/checkout` | `vg` 3355 (steps `su` 3352) | todo |
+| `/cart` | `jg` 4207 (tax `xg` = 0.0825) | done (`src/components/cart/CartView.tsx`; `TAX_RATE` in `data.ts`) |
+| `/checkout` | `vg` 3355 (steps `su` 3352) | done (`src/components/checkout/CheckoutView.tsx`; `DELIVERY_FEE` in `data.ts`) |
 | `/login` | `kg` 4439 | todo |
 | `/account` | `Ng` 4670 | todo |
 | `/credits` | `yg` 4127 (list `Xd` 3957 is already `PHOTO_CREDITS` in `src/lib/photos.ts`) | todo |
