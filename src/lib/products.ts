@@ -1,5 +1,5 @@
 import { ALLERGEN_LABELS, CAKE_SIZES } from "./data";
-import type { AllergyPrefs, CartLine, Product } from "./types";
+import type { AllergyPrefs, CartLine, Product, ProductKind, ProductType } from "./types";
 
 /** Tile color behind a product photo; white tiles get the default pink. (prototype `ba`) */
 export const tileColor = (tile?: string) => (!tile || tile === "#FFFFFF" ? "#FDE4EC" : tile);
@@ -26,3 +26,12 @@ export function cartLineConflicts(line: CartLine, products: Product[], allergies
   const product = products.find((p) => line.key === p.id || line.key.startsWith(p.id + "-"));
   return product ? product.al.filter((a) => allergies[a]).map((a) => ALLERGEN_LABELS[a]) : [];
 }
+
+/** Shop type bucket -> product kind (singular), e.g. "cakes" -> "cake". */
+export const KIND_FOR_TYPE: Record<ProductType, ProductKind> = {
+  cookies: "cookie",
+  cupcakes: "cupcake",
+  cakes: "cake",
+  kits: "kit",
+  supplies: "supply",
+};

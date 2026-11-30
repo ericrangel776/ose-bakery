@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import ScreenStub from "@/components/ScreenStub";
+import ProductEditorPage from "@/components/admin/ProductEditor";
 
 export const metadata: Metadata = { title: "Add product" };
 
 export default function NewProductPage() {
-  return <ScreenStub title="Add product" source="cu() → Tg() product form" />;
+  return <ProductEditorPage />;
 }

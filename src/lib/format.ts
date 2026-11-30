@@ -21,3 +21,7 @@ export const statusClass = (status: string) => "status status--" + status.toLowe
  */
 export const safeNextPath = (next: string | null, fallback: string) =>
   next && next.startsWith("/") && !next.startsWith("//") ? next : fallback;
+
+/** Month and day only, e.g. "Nov 28", for compact admin tables. (prototype `wg`) */
+export const formatShortDate = (iso: string) =>
+  new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
