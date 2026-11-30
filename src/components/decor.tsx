@@ -2,6 +2,7 @@
 // squiggle underline, the round "badge" stamp, and the Photo wrapper.
 
 import type { CSSProperties, ReactNode } from "react";
+import { photoSrc } from "@/lib/photos";
 
 const SPRINKLE_COLORS = ["#D6336C", "#D9A045", "#6CC3A0", "#7AA7E8", "#F2A6BF", "#3B2216"];
 
@@ -76,9 +77,10 @@ export function RoundBadge({ text, size = 120 }: { text: string; size?: number }
 }
 
 /**
- * Photo frame used everywhere. Plain <img> (not next/image) because the
- * .photo CSS handles sizing with object-fit; switch to next/image later
- * if you want automatic resizing.
+ * Photo frame used everywhere. Pass app paths like "images/hero.jpg";
+ * photoSrc() turns them into Unsplash CDN URLs (see src/lib/photos.ts).
+ * Plain <img> (not next/image) because the .photo CSS handles sizing with
+ * object-fit and Unsplash already resizes/compresses via URL params.
  */
 export function Photo({
   src,
@@ -96,7 +98,7 @@ export function Photo({
   return (
     <div className={"photo " + className} style={style}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+      <img src={photoSrc(src)} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />
     </div>
   );
 }

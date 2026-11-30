@@ -23,7 +23,7 @@ de-minified app code. Screens are being ported into Next.js pages one at a time.
 Rules for porting:
 - Keep the prototype's class names so `globals.css` keeps working. Don't restyle while porting.
 - Rename minified identifiers to real names; give props and state TypeScript types from `src/lib/types.ts`.
-- `ie()` → `useStore()`, `L`/`Yo` → `next/link` (`usePathname` for active state), `es()` → `useSearchParams()` (wrap the client component in `<Suspense>`), `Fd()` → `useParams()` or the page's `params` prop, `I()` → `money()`, `J` → `<Photo>`, `Ze` → `<Sprinkles>`, `Ud` → `<Squiggle>`, `Vm` → `<RoundBadge>`, `Fm()` → `sprinkleBurst()`.
+- `ie()` → `useStore()`, `L`/`Yo` → `next/link` (`usePathname` for active state), `es()` → `useSearchParams()` (wrap the client component in `<Suspense>`), `Fd()` → `useParams()` or the page's `params` prop, `I()` → `money()`, `J` → `<Photo>`, `Xd` → `PHOTO_CREDITS`, `Ze` → `<Sprinkles>`, `Ud` → `<Squiggle>`, `Vm` → `<RoundBadge>`, `Fm()` → `sprinkleBurst()`.
 - Pages stay server components that set `metadata`; put interactive parts in `"use client"` components under `src/components/<screen>/`.
 - Replace `<ScreenStub>` in the page when a screen is done, and tick it off below.
 - Run `npm run build` and `npm run lint` before committing.
@@ -44,7 +44,7 @@ Line numbers are in `reference/prototype-app.js`.
 | `/checkout` | `vg` 3355 (steps `su` 3352) | todo |
 | `/login` | `kg` 4439 | todo |
 | `/account` | `Ng` 4670 | todo |
-| `/credits` | `yg` 4127, list `Xd` 3957 | todo |
+| `/credits` | `yg` 4127 (list `Xd` 3957 is already `PHOTO_CREDITS` in `src/lib/photos.ts`) | todo |
 | `/admin` | `Cg` 4943 → gate `Qd` 4906, `Eg` 4946 (tabs `au` 4895), `Kr` 5154, `ou` 5165, `Pg` 5238, confirm `Fi` 4856 | todo |
 | `/admin/products/new`, `/admin/products/[id]` | `cu` 5406 → `Tg` 5409 | todo |
 
@@ -56,4 +56,7 @@ Line numbers are in `reference/prototype-app.js`.
 
 ## Images
 
-`public/images/` must contain the 28 prototype photos (list in `public/images/README.md`).
+All 28 photos are from Unsplash. Code keeps the prototype's paths (`images/hero.jpg`);
+`<Photo>` runs them through `photoSrc()` in `src/lib/photos.ts`, which returns the
+Unsplash CDN URL. `PHOTO_CREDITS` there is also the data for the `/credits` page
+(replaces the prototype's `Xd`). Any raw `<img>` you port must also use `photoSrc()`.
