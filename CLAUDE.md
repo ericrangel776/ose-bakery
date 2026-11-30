@@ -42,8 +42,8 @@ Line numbers are in `reference/prototype-app.js`.
 | `/build` (unique feature) | `pg` 2940 → `hg` 2945, `mg` 3282; builder hook `Wd` 1387; templates `bi` 1344 | done (`src/components/build/BoxBuilder.tsx`, logic in `src/lib/box.ts`) |
 | `/cart` | `jg` 4207 (tax `xg` = 0.0825) | done (`src/components/cart/CartView.tsx`; `TAX_RATE` in `data.ts`) |
 | `/checkout` | `vg` 3355 (steps `su` 3352) | done (`src/components/checkout/CheckoutView.tsx`; `DELIVERY_FEE` in `data.ts`) |
-| `/login` | `kg` 4439 | todo |
-| `/account` | `Ng` 4670 | todo |
+| `/login` | `kg` 4439 | done (`src/components/login/AuthPanel.tsx`; `?next=` limited to same-site paths by `safeNextPath`) |
+| `/account` | `Ng` 4670 | done (`src/components/account/AccountView.tsx`) |
 | `/credits` | `yg` 4127 (list `Xd` 3957 is already `PHOTO_CREDITS` in `src/lib/photos.ts`) | todo |
 | `/admin` | `Cg` 4943 → gate `Qd` 4906, `Eg` 4946 (tabs `au` 4895), `Kr` 5154, `ou` 5165, `Pg` 5238, confirm `Fi` 4856 | todo |
 | `/admin/products/new`, `/admin/products/[id]` | `cu` 5406 → `Tg` 5409 | todo |

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import ScreenStub from "@/components/ScreenStub";
+import AccountView from "@/components/account/AccountView";
 
 export const metadata: Metadata = { title: "Account" };
 
 export default function AccountPage() {
-  return <ScreenStub title="Your account" source="Ng()" />;
+  return <AccountView />;
 }
