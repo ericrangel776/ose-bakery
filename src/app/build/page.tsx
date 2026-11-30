@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import ScreenStub from "@/components/ScreenStub";
+import { Suspense } from "react";
+import BoxBuilderPage from "@/components/build/BoxBuilder";
 
 export const metadata: Metadata = { title: "Build a Box" };
 
 // The unique feature: drag-and-drop dessert box builder.
+// It reads ?template= with useSearchParams(), so it renders inside <Suspense>.
 export default function BuildPage() {
-  return <ScreenStub title="Build a Box" source="pg() → hg() builder, mg() box grid, helpers Wd()/Ti()/Gm() and templates bi" />;
+  return (
+    <Suspense fallback={<div className="build" aria-busy="true" style={{ minHeight: "80vh" }} />}>
+      <BoxBuilderPage />
+    </Suspense>
+  );
 }
