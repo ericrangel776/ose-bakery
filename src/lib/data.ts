@@ -557,3 +557,21 @@ export const FLAVORS: { key: string; label: string }[] = [
   { key: "redvelvet", label: "Red velvet" },
   { key: "cinnamon", label: "Cinnamon" },
 ];
+
+/**
+ * Cake sizes (product_variant rows for cakes). `factor` scales the 8" price.
+ * 6"/8" match the prototype data; 10"-14" were reconstructed (the original
+ * table was lost from the bundle).
+ */
+export const CAKE_SIZES: { label: string; serves: string; factor: number }[] = [
+  { label: '6"', serves: "Serves 6–8", factor: 0.8 },
+  { label: '8"', serves: "Serves 10–12", factor: 1 },
+  { label: '10"', serves: "Serves 16–20", factor: 1.4 },
+  { label: '12"', serves: "Serves 24–30", factor: 1.9 },
+  { label: '14"', serves: "Serves 35–40", factor: 2.5 },
+];
+
+/** "Make it a party" suggestions on a product page; others fall back to best sellers. */
+export const PAIRINGS: Record<string, string[]> = {
+  "strawberry-layer-cake": ["birthday-cupcakes", "rainbow-sprinkle-jar", "chocolate-chip-cookies"],
+};

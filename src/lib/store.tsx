@@ -29,6 +29,8 @@ type NewOrder = Omit<Order, "id" | "date" | "status" | "customer" | "email"> &
   Partial<Pick<Order, "customer" | "email">>;
 
 interface StoreValue {
+  /** false until saved state has been read from localStorage (first client render) */
+  ready: boolean;
   // cart
   cart: CartLine[];
   cartCount: number;
@@ -171,6 +173,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const cartCount = cart.reduce((n, l) => n + l.qty, 0);
     const subtotal = cart.reduce((n, l) => n + l.unitPrice * l.qty, 0);
     return {
+      ready: loaded,
       cart,
       cartCount,
       subtotal,
@@ -199,6 +202,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       signOut: () => setUser(null),
     };
   }, [
+    loaded,
     cart,
     cartOpen,
     allergies,

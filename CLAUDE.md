@@ -38,7 +38,7 @@ Line numbers are in `reference/prototype-app.js`.
 | store / data | `zm` 550, data from line 14 | done (`src/lib/`) |
 | `/` home | `nu` 1557 → `qm` hero 1572, `Jm` ticker 1725, `eg` "What we bake" 1767, `tg` best sellers 1807, `ng` Build-a-Box band 1854, `lg` allergy filter 2039, `sg` catering 2138, `ig` recipes 2222; product card `Fa` 1489 | done (`src/components/home/`, `ProductCard`; builder hook is `useBoxBuilder` in `src/lib/box.ts`) |
 | `/shop` | `ag` 2300 (filters `lu` 2294) | done (`src/components/shop/ShopBrowser.tsx`; type/flavor labels `PRODUCT_TYPES`/`FLAVORS` in `data.ts`) |
-| `/product/[id]` | `ug` 2539, `cg` 2569 (`og` 2532) | todo |
+| `/product/[id]` | `ug` 2539, `cg` 2569 (`og` 2532) | done (`src/components/product/ProductView.tsx`; cake sizes `CAKE_SIZES` + `cakePrice()`, 10"–14" reconstructed) |
 | `/build` (unique feature) | `pg` 2940 → `hg` 2945, `mg` 3282; builder hook `Wd` 1387; templates `bi` 1344 | todo |
 | `/cart` | `jg` 4207 (tax `xg` = 0.0825) | todo |
 | `/checkout` | `vg` 3355 (steps `su` 3352) | todo |
