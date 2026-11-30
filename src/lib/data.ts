@@ -528,3 +528,13 @@ export const SAMPLE_ORDERS: Order[] = [
 export const ORDER_STATUSES: OrderStatus[] = ["Received","Baking","Out for delivery","Delivered","Cancelled"];
 
 export const ALLERGENS: Allergen[] = ["peanuts", "treenuts", "dairy", "eggs", "gluten", "soy"];
+
+/** Display names for allergens (checkbox labels, "Contains ..." notes). */
+export const ALLERGEN_LABELS: Record<Allergen, string> = {
+  peanuts: "Peanuts",
+  treenuts: "Tree nuts",
+  dairy: "Dairy",
+  eggs: "Eggs",
+  gluten: "Gluten",
+  soy: "Soy",
+};

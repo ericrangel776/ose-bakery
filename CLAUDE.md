@@ -36,7 +36,7 @@ Line numbers are in `reference/prototype-app.js`.
 |---|---|---|
 | layout: header, footer, cart drawer | `Hm` 956, `Qm` 1088, `Km` 1171, `Rg` 5921 | done |
 | store / data | `zm` 550, data from line 14 | done (`src/lib/`) |
-| `/` home | `nu` 1557 → `qm` hero 1572, `Jm` ticker 1725, `eg` "What we bake" 1767, `tg` best sellers 1807, `ng` Build-a-Box band 1854, `lg` allergy filter 2039, `sg` catering 2138, `ig` recipes 2222; product card `Fa` 1489 | todo |
+| `/` home | `nu` 1557 → `qm` hero 1572, `Jm` ticker 1725, `eg` "What we bake" 1767, `tg` best sellers 1807, `ng` Build-a-Box band 1854, `lg` allergy filter 2039, `sg` catering 2138, `ig` recipes 2222; product card `Fa` 1489 | done (`src/components/home/`, `ProductCard`; builder hook is `useBoxBuilder` in `src/lib/box.ts`) |
 | `/shop` | `ag` 2300 (filters `lu` 2294) | todo |
 | `/product/[id]` | `ug` 2539, `cg` 2569 (`og` 2532) | todo |
 | `/build` (unique feature) | `pg` 2940 → `hg` 2945, `mg` 3282; builder hook `Wd` 1387; templates `bi` 1344 | todo |
