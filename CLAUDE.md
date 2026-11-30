@@ -25,7 +25,7 @@ Rules for porting:
 - Rename minified identifiers to real names; give props and state TypeScript types from `src/lib/types.ts`.
 - `ie()` → `useStore()`, `L`/`Yo` → `next/link` (`usePathname` for active state), `es()` → `useSearchParams()` (wrap the client component in `<Suspense>`), `Fd()` → `useParams()` or the page's `params` prop, `I()` → `money()`, `J` → `<Photo>`, `Xd` → `PHOTO_CREDITS`, `Ze` → `<Sprinkles>`, `Ud` → `<Squiggle>`, `Vm` → `<RoundBadge>`, `Fm()` → `sprinkleBurst()`.
 - Pages stay server components that set `metadata`; put interactive parts in `"use client"` components under `src/components/<screen>/`.
-- Replace `<ScreenStub>` in the page when a screen is done, and tick it off below.
+- When a screen is done, tick it off below.
 - Run `npm run build` and `npm run lint` before committing.
 
 ## Porting status
