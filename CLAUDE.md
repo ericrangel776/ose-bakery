@@ -25,7 +25,7 @@ Rules for porting:
 - Rename minified identifiers to real names; give props and state TypeScript types from `src/lib/types.ts`.
 - `ie()` → `useStore()`, `L`/`Yo` → `next/link` (`usePathname` for active state), `es()` → `useSearchParams()` (wrap the client component in `<Suspense>`), `Fd()` → `useParams()` or the page's `params` prop, `I()` → `money()`, `J` → `<Photo>`, `Xd` → `PHOTO_CREDITS`, `Ze` → `<Sprinkles>`, `Ud` → `<Squiggle>`, `Vm` → `<RoundBadge>`, `Fm()` → `sprinkleBurst()`.
 - Pages stay server components that set `metadata`; put interactive parts in `"use client"` components under `src/components/<screen>/`.
-- Replace `<ScreenStub>` in the page when a screen is done, and tick it off below.
+- When a screen is done, tick it off below.
 - Run `npm run build` and `npm run lint` before committing.
 
 ## Porting status
@@ -36,17 +36,17 @@ Line numbers are in `reference/prototype-app.js`.
 |---|---|---|
 | layout: header, footer, cart drawer | `Hm` 956, `Qm` 1088, `Km` 1171, `Rg` 5921 | done |
 | store / data | `zm` 550, data from line 14 | done (`src/lib/`) |
-| `/` home | `nu` 1557 → `qm` hero 1572, `Jm` ticker 1725, `eg` "What we bake" 1767, `tg` best sellers 1807, `ng` Build-a-Box band 1854, `lg` allergy filter 2039, `sg` catering 2138, `ig` recipes 2222; product card `Fa` 1489 | todo |
-| `/shop` | `ag` 2300 (filters `lu` 2294) | todo |
-| `/product/[id]` | `ug` 2539, `cg` 2569 (`og` 2532) | todo |
-| `/build` (unique feature) | `pg` 2940 → `hg` 2945, `mg` 3282; builder hook `Wd` 1387; templates `bi` 1344 | todo |
-| `/cart` | `jg` 4207 (tax `xg` = 0.0825) | todo |
-| `/checkout` | `vg` 3355 (steps `su` 3352) | todo |
-| `/login` | `kg` 4439 | todo |
-| `/account` | `Ng` 4670 | todo |
-| `/credits` | `yg` 4127 (list `Xd` 3957 is already `PHOTO_CREDITS` in `src/lib/photos.ts`) | todo |
-| `/admin` | `Cg` 4943 → gate `Qd` 4906, `Eg` 4946 (tabs `au` 4895), `Kr` 5154, `ou` 5165, `Pg` 5238, confirm `Fi` 4856 | todo |
-| `/admin/products/new`, `/admin/products/[id]` | `cu` 5406 → `Tg` 5409 | todo |
+| `/` home | `nu` 1557 → `qm` hero 1572, `Jm` ticker 1725, `eg` "What we bake" 1767, `tg` best sellers 1807, `ng` Build-a-Box band 1854, `lg` allergy filter 2039, `sg` catering 2138, `ig` recipes 2222; product card `Fa` 1489 | done (`src/components/home/`, `ProductCard`; builder hook is `useBoxBuilder` in `src/lib/box.ts`) |
+| `/shop` | `ag` 2300 (filters `lu` 2294) | done (`src/components/shop/ShopBrowser.tsx`; type/flavor labels `PRODUCT_TYPES`/`FLAVORS` in `data.ts`) |
+| `/product/[id]` | `ug` 2539, `cg` 2569 (`og` 2532) | done (`src/components/product/ProductView.tsx`; cake sizes `CAKE_SIZES` + `cakePrice()`, 10"–14" reconstructed) |
+| `/build` (unique feature) | `pg` 2940 → `hg` 2945, `mg` 3282; builder hook `Wd` 1387; templates `bi` 1344 | done (`src/components/build/BoxBuilder.tsx`, logic in `src/lib/box.ts`) |
+| `/cart` | `jg` 4207 (tax `xg` = 0.0825) | done (`src/components/cart/CartView.tsx`; `TAX_RATE` in `data.ts`) |
+| `/checkout` | `vg` 3355 (steps `su` 3352) | done (`src/components/checkout/CheckoutView.tsx`; `DELIVERY_FEE` in `data.ts`) |
+| `/login` | `kg` 4439 | done (`src/components/login/AuthPanel.tsx`; `?next=` limited to same-site paths by `safeNextPath`) |
+| `/account` | `Ng` 4670 | done (`src/components/account/AccountView.tsx`) |
+| `/credits` | `yg` 4127 (list `Xd` 3957 is already `PHOTO_CREDITS` in `src/lib/photos.ts`) | done (server component in `src/app/credits/page.tsx`) |
+| `/admin` | `Cg` 4943 → gate `Qd` 4906, `Eg` 4946 (tabs `au` 4895), `Kr` 5154, `ou` 5165, `Pg` 5238, confirm `Fi` 4856 | done (`src/components/admin/`: `AdminGate`, `AdminDashboard`, `ConfirmButton`) |
+| `/admin/products/new`, `/admin/products/[id]` | `cu` 5406 → `Tg` 5409 | done (`src/components/admin/ProductEditor.tsx`) |
 
 ## Next phase: backend (Capstone II)
 

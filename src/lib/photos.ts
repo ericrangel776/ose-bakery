@@ -64,3 +64,6 @@ export function photoSrc(path: string, width = 1200): string {
 /** Link to the photographer (or photo) on Unsplash, for credits. */
 export const creditHref = (p: PhotoCredit) =>
   p.user ? `https://unsplash.com/@${p.user}` : `https://unsplash.com/photos/${p.page}`;
+
+/** Every site photo as an app path ("images/hero.jpg"), for the admin photo picker. */
+export const ALL_PHOTOS = PHOTO_CREDITS.map((p) => "images/" + p.file);

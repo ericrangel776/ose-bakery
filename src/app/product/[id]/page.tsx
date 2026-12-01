@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import ScreenStub from "@/components/ScreenStub";
+import ProductView from "@/components/product/ProductView";
 import { PRODUCTS } from "@/lib/data";
 
 // Pre-render a page for every product in the catalog at build time.
+// Other ids (products created in the admin, which only exist in the
+// browser's localStorage) still render; ProductView looks them up client-side.
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ id: p.id }));
 }
@@ -15,7 +16,5 @@ export async function generateMetadata({ params }: PageProps<"/product/[id]">): 
 
 export default async function ProductPage({ params }: PageProps<"/product/[id]">) {
   const { id } = await params;
-  const product = PRODUCTS.find((p) => p.id === id);
-  if (!product) notFound();
-  return <ScreenStub title={product.name} source="ug() and cg()" notes="Products added in the admin live in the client store, so the ported page should also look them up with useStore().getProduct(id)." />;
+  return <ProductView id={id} />;
 }

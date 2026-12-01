@@ -26,6 +26,7 @@ export interface Product {
   img?: string;
   gallery?: string[];
   desc?: string;
+  available?: boolean; // false = hidden from the shop (product.is_active)
   best?: boolean; // shows in Bestsellers
   bestQty?: string;
   bestTile?: string;
@@ -103,6 +104,7 @@ export interface OrderItem {
   sub?: string;
   qty: number;
   unitPrice: number;
+  img?: string;
 }
 
 export interface Order {
@@ -127,3 +129,15 @@ export interface User {
 }
 
 export type AllergyPrefs = Record<Allergen, boolean>;
+
+/** A preset box shape (e.g. a heart) used by catering and /build?template= */
+export interface BoxTemplate {
+  id: string;
+  name: string;
+  blurb: string;
+  accent: string;
+  /** Grid rows: "X" = treat slot, "S" = star topper, "T" = trunk, "." = empty */
+  rows: string[];
+  /** Flavor ids cycled through the slots, in order */
+  fill: string[];
+}

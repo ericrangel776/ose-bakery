@@ -3,6 +3,7 @@
 // (db/schema.sql), these become rows from product / product_variant / etc.
 import type {
   Allergen,
+  ProductType,
   BoxFlavor,
   CateringIdea,
   Category,
@@ -528,3 +529,55 @@ export const SAMPLE_ORDERS: Order[] = [
 export const ORDER_STATUSES: OrderStatus[] = ["Received","Baking","Out for delivery","Delivered","Cancelled"];
 
 export const ALLERGENS: Allergen[] = ["peanuts", "treenuts", "dairy", "eggs", "gluten", "soy"];
+
+/** Display names for allergens (checkbox labels, "Contains ..." notes). */
+export const ALLERGEN_LABELS: Record<Allergen, string> = {
+  peanuts: "Peanuts",
+  treenuts: "Tree nuts",
+  dairy: "Dairy",
+  eggs: "Eggs",
+  gluten: "Gluten",
+  soy: "Soy",
+};
+
+/** Shop "Dessert type" filter options (also the admin Type select). */
+export const PRODUCT_TYPES: { key: ProductType; label: string }[] = [
+  { key: "cookies", label: "Cookies" },
+  { key: "cupcakes", label: "Cupcakes" },
+  { key: "cakes", label: "Cakes" },
+  { key: "kits", label: "Baking kits" },
+  { key: "supplies", label: "Supplies" },
+];
+
+/** Shop "Flavor" chips (also the admin Flavor select). Keys match Product.flavor. */
+export const FLAVORS: { key: string; label: string }[] = [
+  { key: "chocolate", label: "Chocolate" },
+  { key: "vanilla", label: "Vanilla" },
+  { key: "strawberry", label: "Strawberry" },
+  { key: "redvelvet", label: "Red velvet" },
+  { key: "cinnamon", label: "Cinnamon" },
+];
+
+/**
+ * Cake sizes (product_variant rows for cakes). `factor` scales the 8" price.
+ * 6"/8" match the prototype data; 10"-14" were reconstructed (the original
+ * table was lost from the bundle).
+ */
+export const CAKE_SIZES: { label: string; serves: string; factor: number }[] = [
+  { label: '6"', serves: "Serves 6–8", factor: 0.8 },
+  { label: '8"', serves: "Serves 10–12", factor: 1 },
+  { label: '10"', serves: "Serves 16–20", factor: 1.4 },
+  { label: '12"', serves: "Serves 24–30", factor: 1.9 },
+  { label: '14"', serves: "Serves 35–40", factor: 2.5 },
+];
+
+/** "Make it a party" suggestions on a product page; others fall back to best sellers. */
+export const PAIRINGS: Record<string, string[]> = {
+  "strawberry-layer-cake": ["birthday-cupcakes", "rainbow-sprinkle-jar", "chocolate-chip-cookies"],
+};
+
+/** Sales tax shown in the cart and checkout (estimate; recalculated server-side later). */
+export const TAX_RATE = 0.0825;
+
+/** Flat local-delivery fee charged at checkout. */
+export const DELIVERY_FEE = 6.99;
