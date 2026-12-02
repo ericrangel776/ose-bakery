@@ -51,7 +51,7 @@ export default function SiteHeader() {
             )}
           </div>
           <div className="site-nav__actions">
-            <Link href="/shop" className="btn icon-btn" aria-label="Search the shop">
+            <Link href="/shop?search=1" className="btn icon-btn" aria-label="Search the shop">
               <SearchIcon />
             </Link>
             <Link

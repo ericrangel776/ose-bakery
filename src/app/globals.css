@@ -1984,6 +1984,24 @@ a.snap:hover {
   border-radius: 999px;
   font-weight: 700;
 }
+/* Search box in the shop toolbar; sized to sit next to the sort select. */
+.shop__search {
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+.shop__search input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 2px solid var(--line-strong);
+  padding: 0 18px;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+}
+.shop__search input:focus-visible {
+  border-color: var(--ink);
+}
 .shop__empty {
   border: 2px dashed var(--line-strong);
 }
