@@ -3592,6 +3592,14 @@ a.snap:hover {
   align-self: center;
   font-size: 14px;
   color: var(--ink-3);
+  /* It's a <button> (it toggles a note) styled to read as a text link. */
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  text-decoration: underline;
+}
+.auth__forgot:hover {
+  color: var(--pink-darker);
 }
 .auth__divider {
   display: flex;

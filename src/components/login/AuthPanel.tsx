@@ -26,6 +26,7 @@ export default function AuthPanel() {
   const [tab, setTab] = useState<Tab>(params.get("tab") === "register" ? "register" : "signin");
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState("");
+  const [showForgot, setShowForgot] = useState(false);
 
   // Register's allergy checkboxes start from the saved list, which loads
   // from localStorage after the first render.
@@ -160,9 +161,23 @@ export default function AuthPanel() {
               {tab === "signin" ? "Sign in" : "Create account"}
             </button>
             {tab === "signin" && (
-              <a href="#forgot" className="auth__forgot" onClick={(e) => e.preventDefault()}>
+              <button
+                type="button"
+                className="btn auth__forgot"
+                aria-expanded={showForgot}
+                aria-controls="forgot-note"
+                onClick={() => setShowForgot((v) => !v)}
+              >
                 Forgot password?
-              </a>
+              </button>
+            )}
+            {tab === "signin" && showForgot && (
+              // Demo accounts have no stored password, so there's nothing to reset yet.
+              // Real reset emails come with the backend (auth_token, purpose reset_password).
+              <p id="forgot-note" className="muted" role="status" style={{ margin: 0, textAlign: "center", fontSize: 14 }}>
+                No worries: accounts here are a demo, so there&apos;s no password to reset. Sign in with your email and
+                any password of 6 or more characters.
+              </p>
             )}
           </form>
 
