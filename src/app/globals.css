@@ -3862,7 +3862,9 @@ a.snap:hover {
 }
 @media (max-width: 960px) {
   .admin__grid {
-    grid-template-columns: 1fr;
+    /* minmax(0, …) lets the column shrink below the orders table's width,
+       so the table scrolls inside .table-wrap instead of widening the page */
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .admin-card {
