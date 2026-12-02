@@ -766,6 +766,15 @@ select {
 .newsletter input::placeholder {
   color: #bfa79b;
 }
+.newsletter__note {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #cdebdc;
+}
+.newsletter__note--error {
+  color: #f7b9cd;
+}
 .newsletter button {
   min-height: 48px;
   padding: 0 24px;

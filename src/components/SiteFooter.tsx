@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Sprinkles } from "./decor";
+import NewsletterForm from "./NewsletterForm";
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
   {
@@ -48,16 +49,7 @@ export default function SiteFooter() {
               OSE <small>bakery</small>
             </span>
             <p className="site-footer__tagline">Cookies, cupcakes and cakes, baked to order. Order anytime, 24/7.</p>
-            {/* Newsletter isn't wired up yet (no backend) */}
-            <form className="newsletter" action="#">
-              <label htmlFor="nl">Get new flavors in your inbox</label>
-              <div className="newsletter__row">
-                <input id="nl" type="email" placeholder="you@example.com" autoComplete="email" />
-                <button type="submit" className="btn">
-                  Subscribe
-                </button>
-              </div>
-            </form>
+            <NewsletterForm />
           </div>
           <div className="site-footer__cols">
             {COLUMNS.map((col) => (
