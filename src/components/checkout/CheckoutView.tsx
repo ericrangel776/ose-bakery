@@ -71,6 +71,8 @@ export default function CheckoutView() {
       </header>
 
       <main className="checkout-container checkout__main">
+        {/* Page heading for screen readers; the confirmation has its own visible h1. */}
+        {!placed && <h1 className="sr-only">Checkout</h1>}
         <ol aria-label="Checkout progress" className="steps">
           {STEPS.map((label, i) => {
             const done = i < currentStep;
