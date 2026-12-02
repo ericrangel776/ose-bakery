@@ -1,8 +1,8 @@
 "use client";
 
 // Global client-side state for the prototype: cart, allergy filters,
-// the product list (so admin edits show up in the shop), orders and the
-// signed-in user. Everything is saved to localStorage.
+// the product list and box presets (so admin edits show up in the shop,
+// builder and catering page), orders and the signed-in user. Everything is saved to localStorage.
 //
 // This stands in for the real backend. When the MySQL API exists, the
 // products/orders/user pieces move to server data and only the cart
@@ -10,9 +10,10 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { PRODUCTS, SAMPLE_ORDERS } from "./data";
+import { DEFAULT_TEMPLATES } from "./presets";
 import { sprinkleBurst } from "./confetti";
 import { slugify } from "./format";
-import type { Allergen, AllergyPrefs, CartLine, Order, OrderStatus, Product, User } from "./types";
+import type { Allergen, AllergyPrefs, BoxTemplate, CartLine, Order, OrderStatus, Product, User } from "./types";
 
 const STORAGE_KEY = "ose-store-v3";
 
@@ -53,6 +54,12 @@ interface StoreValue {
   saveProduct: (p: Partial<Product> & { name: string }) => Product;
   deleteProduct: (id: string) => void;
   resetProducts: () => void;
+  // box presets (admin can edit)
+  templates: BoxTemplate[];
+  getTemplate: (id: string | null | undefined) => BoxTemplate | null;
+  saveTemplate: (t: Omit<BoxTemplate, "id"> & { id?: string }) => BoxTemplate;
+  deleteTemplate: (id: string) => void;
+  resetTemplates: () => void;
   // orders
   orders: Order[];
   placeOrder: (o: NewOrder) => Order;
@@ -70,6 +77,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [allergies, setAllergies] = useState<AllergyPrefs>(NO_ALLERGIES);
   const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [templates, setTemplates] = useState<BoxTemplate[]>(DEFAULT_TEMPLATES);
   const [orders, setOrders] = useState<Order[]>(SAMPLE_ORDERS);
   const [user, setUser] = useState<User | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
@@ -87,6 +95,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (Array.isArray(s.cart)) setCart(s.cart);
         setAllergies({ ...NO_ALLERGIES, ...(s.allergies || {}) });
         if (Array.isArray(s.products) && s.products.length) setProducts(s.products);
+        if (Array.isArray(s.templates)) setTemplates(s.templates);
         if (Array.isArray(s.orders)) setOrders(s.orders);
         setUser(s.user ?? null);
       }
@@ -100,11 +109,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!loaded) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, allergies, products, orders, user }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, allergies, products, templates, orders, user }));
     } catch {
       // storage full or blocked: ignore
     }
-  }, [loaded, cart, allergies, products, orders, user]);
+  }, [loaded, cart, allergies, products, templates, orders, user]);
 
   const addToCart = useCallback((line: Omit<CartLine, "qty">, qty = 1) => {
     sprinkleBurst();
@@ -148,6 +157,30 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const deleteProduct = useCallback((id: string) => setProducts((all) => all.filter((p) => p.id !== id)), []);
   const resetProducts = useCallback(() => setProducts(PRODUCTS), []);
+
+  const getTemplate = useCallback(
+    (id: string | null | undefined) => (id && templates.find((t) => t.id === id)) || null,
+    [templates],
+  );
+
+  const saveTemplate = useCallback(
+    (t: Omit<BoxTemplate, "id"> & { id?: string }): BoxTemplate => {
+      if (t.id && templates.some((x) => x.id === t.id)) {
+        const updated = t as BoxTemplate;
+        setTemplates((all) => all.map((x) => (x.id === updated.id ? updated : x)));
+        return updated;
+      }
+      let id = slugify(t.name) || "preset";
+      while (templates.some((x) => x.id === id)) id += "-2";
+      const created = { ...t, id };
+      setTemplates((all) => [...all, created]);
+      return created;
+    },
+    [templates],
+  );
+
+  const deleteTemplate = useCallback((id: string) => setTemplates((all) => all.filter((t) => t.id !== id)), []);
+  const resetTemplates = useCallback(() => setTemplates(DEFAULT_TEMPLATES), []);
 
   const placeOrder = useCallback(
     (o: NewOrder): Order => {
@@ -193,6 +226,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       saveProduct,
       deleteProduct,
       resetProducts,
+      templates,
+      getTemplate,
+      saveTemplate,
+      deleteTemplate,
+      resetTemplates,
       orders,
       placeOrder,
       setOrderStatus,
@@ -207,6 +245,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     cartOpen,
     allergies,
     products,
+    templates,
     orders,
     user,
     addToCart,
@@ -220,6 +259,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     saveProduct,
     deleteProduct,
     resetProducts,
+    getTemplate,
+    saveTemplate,
+    deleteTemplate,
+    resetTemplates,
     placeOrder,
     setOrderStatus,
   ]);

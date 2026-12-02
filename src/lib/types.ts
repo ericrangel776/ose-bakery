@@ -132,14 +132,36 @@ export interface User {
 
 export type AllergyPrefs = Record<Allergen, boolean>;
 
-/** A preset box shape (e.g. a heart) used by catering and /build?template= */
+/** Holiday or general category a box preset belongs to (see OCCASIONS in presets.ts). */
+export type Occasion =
+  | "general"
+  | "birthday"
+  | "valentines"
+  | "easter"
+  | "mothers-day"
+  | "fourth-of-july"
+  | "halloween"
+  | "thanksgiving"
+  | "christmas";
+
+/**
+ * A preset box (e.g. a Valentine's heart) used by catering and /build?template=.
+ * Admins can add, edit and delete presets; they're saved in the client store.
+ */
 export interface BoxTemplate {
   id: string;
   name: string;
   blurb: string;
   accent: string;
-  /** Grid rows: "X" = treat slot, "S" = star topper, "T" = trunk, "." = empty */
+  occasion: Occasion;
+  /** Grid rows: "X" = treat slot, "S" = star topper, "T" = trunk/stem, "." = empty */
   rows: string[];
-  /** Flavor ids cycled through the slots, in order */
+  /** Flavor ids cycled through the slots, in order (the editor saves one per slot) */
   fill: string[];
+  /** Photo for the catering card; without one the card draws the shape */
+  img?: string;
+  /** Shown on the site (catering page and builder) */
+  active: boolean;
+  /** Also shown in the home page's catering band */
+  featured: boolean;
 }

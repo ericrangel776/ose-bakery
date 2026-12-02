@@ -1,16 +1,19 @@
 "use client";
 
 // Build a Box, the site's unique feature. (prototype `pg` → `hg`, shaped box `mg`)
-// A regular box (4/6/8/12 slots) or a template shape (?template=valentines|christmas).
+// A regular box (4/6/8/12 slots) or a preset shape (?template=<preset id>).
+// Presets come from the store, so ones the admin adds show up as box types.
 // Treats go in by drag-and-drop or by tapping; state lives in useBoxBuilder.
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type CSSProperties } from "react";
-import { getTemplate, templateSlots, useBoxBuilder, type BoxBuilder, type Slot } from "@/lib/box";
+import { templateSlots, useBoxBuilder, type BoxBuilder, type Slot } from "@/lib/box";
 import { BOX_FLAVORS, BOX_SIZES, getBoxFlavor } from "@/lib/data";
 import { money } from "@/lib/format";
 import { photoSrc } from "@/lib/photos";
+import { accentTint, byOccasion } from "@/lib/presets";
+import { useStore } from "@/lib/store";
 import type { BoxTemplate } from "@/lib/types";
 import { Photo, Sprinkles } from "../decor";
 import { CloseIcon, PlusIcon } from "../icons";
@@ -22,23 +25,32 @@ const ADD_MODES: { key: AddMode; label: string }[] = [
   { key: "tap", label: "Tap to add" },
 ];
 
-const BOX_TYPES: { id: string | null; label: string }[] = [
-  { id: null, label: "Regular box" },
-  { id: "valentines", label: "Valentine's Heart" },
-  { id: "christmas", label: "Christmas Tree" },
-];
-
 // A regular box starts half full so it's obvious how it works.
 const STARTER_SLOTS: Slot[] = ["cc", "rv", null, "va", null, null];
 
 /** Reads ?template= and mounts a fresh builder per template. */
 export default function BoxBuilderPage() {
-  const template = getTemplate(useSearchParams().get("template"));
+  const id = useSearchParams().get("template");
+  const { getTemplate, ready, isAdmin } = useStore();
+  // Admin-made presets load from localStorage after the first render, so wait
+  // for them before deciding the preset doesn't exist.
+  if (id && !ready) return <div className="build" aria-busy="true" style={{ minHeight: "80vh" }} />;
+  const found = getTemplate(id);
+  // Hidden presets are only reachable by admins (e.g. "Preview" in the editor).
+  const template = found && (found.active || isAdmin) ? found : null;
   // key: switching template (via the Box type links) resets the builder.
   return <Builder key={template?.id ?? "regular"} template={template} />;
 }
 
 function Builder({ template }: { template: BoxTemplate | null }) {
+  const { templates } = useStore();
+  const boxTypes: { id: string | null; label: string }[] = [
+    { id: null, label: "Regular box" },
+    ...templates
+      .filter((t) => t.active || t.id === template?.id)
+      .sort(byOccasion)
+      .map((t) => ({ id: t.id, label: t.name })),
+  ];
   // Starting box, computed once per mount (the hook's Reset returns to it).
   const [start] = useState(() =>
     template
@@ -66,7 +78,7 @@ function Builder({ template }: { template: BoxTemplate | null }) {
             <h1>{template ? template.name : "Build a Box"}</h1>
             <p>{template ? template.blurb : intro}</p>
             <nav aria-label="Box type" className="box-types">
-              {BOX_TYPES.map((t) => {
+              {boxTypes.map((t) => {
                 const current = (template?.id ?? null) === t.id;
                 return (
                   <Link
@@ -155,7 +167,10 @@ function Builder({ template }: { template: BoxTemplate | null }) {
             )}
           </div>
 
-          <div className={"big-box" + (template ? " big-box--" + template.id : "")}>
+          <div
+            className={"big-box" + (template ? " big-box--shape" : "")}
+            style={template ? { background: accentTint(template.accent) } : undefined}
+          >
             <div className="big-box__head">
               <span>{template ? `${template.name} · ${box.size} treats` : `Box of ${box.size}`}</span>
               <div className="big-box__tools">

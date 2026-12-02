@@ -2764,12 +2764,6 @@ a.snap:hover {
   background: var(--ink);
   color: #fff;
 }
-.big-box--valentines {
-  background: var(--blush);
-}
-.big-box--christmas {
-  background: #eef7f1;
-}
 .shape-box {
   display: flex;
   justify-content: center;
@@ -4304,4 +4298,219 @@ a.snap:hover {
 
 img {
   max-width: 100%;
+}
+
+/* ---------- Box presets: catering cards, previews, admin editor ---------- */
+.catering-item__tag {
+  margin: 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.catering-item__meta {
+  margin: 4px 6px 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.catering-item__meta strong {
+  color: var(--ink);
+}
+.catering__filters {
+  margin: 0 0 24px;
+}
+.catering__empty {
+  margin-top: 8px;
+}
+
+/* A small drawing of a preset's shape (PresetPreview, an SVG that scales to fit). */
+.preset-preview {
+  display: grid;
+  place-items: center;
+  padding: 8%;
+  overflow: hidden;
+}
+.preset-preview__svg {
+  width: 100%;
+  height: 100%;
+}
+.catering-item__photo.preset-preview {
+  aspect-ratio: 3 / 2;
+}
+.product-cell__photo.preset-preview {
+  padding: 5px;
+}
+.admin-card__sub {
+  margin: 4px 0 0;
+  max-width: 560px;
+  font-size: 14px;
+}
+
+/* Preset editor */
+.shape-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.shape-picker__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.shape-picker__item:hover {
+  border-color: var(--ink);
+}
+.shape-picker__art {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  padding: 8px;
+}
+.preset-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.brush {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.brush__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.brush__item.is-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.brush__photo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex: none;
+}
+.preset-grid {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 440px);
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 2px solid var(--line);
+}
+.preset-grid[aria-invalid="true"] {
+  border-color: var(--danger, #c0392b);
+}
+.preset-grid__cell {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+}
+.preset-grid__cell--slot {
+  border: 3px solid var(--accent);
+  box-shadow: 0 2px 4px #3b221633;
+}
+.preset-grid__cell--slot:hover {
+  transform: scale(1.08);
+}
+.preset-grid__cell--empty {
+  border: 2px dashed transparent;
+}
+.preset-grid__cell--empty.is-shape {
+  border-color: var(--line-strong);
+  background: #ffffff99;
+}
+.preset-grid__cell--empty.is-shape:hover,
+.preset-grid__cell--slot.is-shape:hover {
+  border-color: var(--ink);
+}
+.preset-grid__cell--star {
+  border-radius: 0;
+  background: #d9a045;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.preset-grid__cell--trunk {
+  justify-self: center;
+  width: 45%;
+  aspect-ratio: 1 / 2;
+  border-radius: 999px;
+  background: #6b3a26;
+}
+.preset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.preset-actions__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.accent-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.accent-picker__swatch {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px var(--line);
+}
+.accent-picker__swatch.is-on {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.accent-picker__custom input {
+  width: 40px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.photo-picker__item--shape {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  background: var(--cream);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 1;
+}
+.editor__builder-link {
+  display: inline-block;
+  margin-top: 14px;
 }

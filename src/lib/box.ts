@@ -1,49 +1,16 @@
-// Build-a-Box logic shared by the home page preview band and /build.
-// Prototype: templates `bi`, helpers `Ym`/`Ti`/`Gm`, builder hook `Wd`.
+// Build-a-Box builder hook shared by the home page preview band and /build.
+// Prototype: builder hook `Wd`. Presets (prototype templates `bi`) are in
+// presets.ts, and the editable list lives in the store (`templates`).
 
 "use client";
 
 import { useState, type DragEvent } from "react";
 import { BOX_FLAVORS, getBoxFlavor } from "./data";
 import { money } from "./format";
+import { slotsTotal, type Slot } from "./presets";
 import { useStore } from "./store";
-import type { BoxTemplate } from "./types";
 
-/** A box slot holds a flavor id, or null when empty. */
-export type Slot = string | null;
-
-export const BOX_TEMPLATES: Record<string, BoxTemplate> = {
-  valentines: {
-    id: "valentines",
-    name: "Valentine's Heart",
-    blurb:
-      "A heart-shaped spread of cookies and mini cupcakes. We start you off in pinks and reds; swap any treat you like.",
-    accent: "#D6336C",
-    rows: [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."],
-    fill: ["rv", "va", "bd", "cc", "va", "rv"],
-  },
-  christmas: {
-    id: "christmas",
-    name: "Christmas Tree",
-    blurb: "Cookies and cupcakes stacked into a festive tree. Swap any treat to make it yours.",
-    accent: "#2F7A57",
-    rows: ["...S...", "...X...", "..XXX..", ".XXXXX.", "..XXX..", ".XXXXX.", "XXXXXXX", "...T..."],
-    fill: ["sn", "cc", "bd", "or", "va", "sn", "cc"],
-  },
-};
-
-export const getTemplate = (id: string | null | undefined): BoxTemplate | null =>
-  (id && BOX_TEMPLATES[id]) || null;
-
-/** Number of treat slots ("X") in a template's shape. */
-export const templateSlotCount = (t: BoxTemplate) => t.rows.join("").split("").filter((c) => c === "X").length;
-
-/** The template's starting slots: its fill flavors repeated across every slot. */
-export const templateSlots = (t: BoxTemplate): string[] =>
-  Array.from({ length: templateSlotCount(t) }, (_, i) => t.fill[i % t.fill.length]);
-
-/** Sum of the flavor prices in a list of slots (empty slots count as 0). */
-export const slotsTotal = (slots: Slot[]) => slots.reduce((sum, id) => sum + (getBoxFlavor(id ?? "")?.price ?? 0), 0);
+export { slotsTotal, templateSlotCount, templateSlots, type Slot } from "./presets";
 
 interface BuilderOptions {
   /** Cart line name; defaults to "Build-a-Box of N" */
