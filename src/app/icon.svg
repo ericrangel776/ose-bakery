@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- OSE favicon: cream "O" ring on the brand pink, with two sprinkles. -->
+  <rect width="64" height="64" rx="14" fill="#D6336C"/>
+  <circle cx="32" cy="32" r="17" fill="none" stroke="#FFF4F7" stroke-width="9"/>
+  <rect x="45" y="8" width="11" height="4.5" rx="2.25" fill="#F3D29B" transform="rotate(35 50.5 10.25)"/>
+  <rect x="7" y="50" width="11" height="4.5" rx="2.25" fill="#6CC3A0" transform="rotate(-30 12.5 52.25)"/>
+</svg>
