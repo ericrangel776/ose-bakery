@@ -22,6 +22,17 @@ export default function CheckoutView() {
   const [asGuest, setAsGuest] = useState(true);
   const [placed, setPlaced] = useState<Order | null>(null);
   const [contact, setContact] = useState({ name: "", email: "" });
+  const [wantsGiftMessage, setWantsGiftMessage] = useState(false);
+  const [giftMessage, setGiftMessage] = useState("");
+  const [promoCode, setPromoCode] = useState("");
+  const [promoNote, setPromoNote] = useState("");
+
+  // No promotions exist yet, so every code is rejected with a clear message
+  // (instead of the Apply button silently doing nothing).
+  const applyPromo = () => {
+    const code = promoCode.trim();
+    setPromoNote(code ? `“${code}” isn't a valid promo code.` : "Enter a promo code first.");
+  };
 
   // The signed-in user loads from localStorage after the first render, so
   // prefill the contact fields once it's available (state adjusted during
@@ -49,6 +60,7 @@ export default function CheckoutView() {
       ship: delivery,
       tax,
       total,
+      giftMessage: wantsGiftMessage && giftMessage.trim() ? giftMessage.trim() : undefined,
     });
     clearCart();
     setPlaced(order);
@@ -232,9 +244,26 @@ export default function CheckoutView() {
                   </label>
                 </div>
                 <label className="check">
-                  <input type="checkbox" />
+                  <input
+                    type="checkbox"
+                    checked={wantsGiftMessage}
+                    onChange={(e) => setWantsGiftMessage(e.target.checked)}
+                  />
                   <span>Add a gift message</span>
                 </label>
+                {wantsGiftMessage && (
+                  <label className="field">
+                    Gift message (card or cake top)
+                    <textarea
+                      rows={2}
+                      maxLength={150}
+                      value={giftMessage}
+                      onChange={(e) => setGiftMessage(e.target.value)}
+                      placeholder="Happy birthday, Sam!"
+                    />
+                    <span className="field__hint">{150 - giftMessage.length} characters left</span>
+                  </label>
+                )}
                 <p className="co-note">Prototype: no payment is taken and card details aren&apos;t saved.</p>
               </section>
             </div>
@@ -265,11 +294,33 @@ export default function CheckoutView() {
                 <label htmlFor="promo" className="sr-only">
                   Promo code
                 </label>
-                <input id="promo" type="text" placeholder="Promo code" />
-                <button type="button" className="btn">
+                <input
+                  id="promo"
+                  type="text"
+                  placeholder="Promo code"
+                  value={promoCode}
+                  onChange={(e) => {
+                    setPromoCode(e.target.value);
+                    setPromoNote("");
+                  }}
+                  onKeyDown={(e) => {
+                    // Enter applies the code instead of submitting (placing) the whole order.
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      applyPromo();
+                    }
+                  }}
+                  aria-describedby={promoNote ? "promo-note" : undefined}
+                />
+                <button type="button" className="btn" onClick={applyPromo}>
                   Apply
                 </button>
               </div>
+              {promoNote && (
+                <p id="promo-note" role="status" className="field__error" style={{ margin: 0 }}>
+                  {promoNote}
+                </p>
+              )}
               <div className="summary__totals">
                 <div>
                   <span>Subtotal</span>
@@ -318,6 +369,11 @@ function OrderPlaced({ order, signedIn }: { order: Order; signedIn: boolean }) {
           </span>
           <span>Local delivery</span>
         </div>
+        {order.giftMessage && (
+          <p className="muted" style={{ margin: "0 0 12px" }}>
+            Gift message: “{order.giftMessage}”
+          </p>
+        )}
         <ul>
           {order.items.map((item, i) => (
             <li key={i}>
