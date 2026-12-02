@@ -1688,6 +1688,49 @@ a.snap:hover {
 #recipes {
   padding-bottom: 104px;
 }
+/* /catering and /recipes pages */
+.catering--page .catering__inner {
+  padding-top: 8px;
+  padding-bottom: 72px;
+}
+.catering-steps {
+  padding-top: 72px;
+  padding-bottom: 104px;
+}
+.catering-steps ol {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+.catering-step {
+  padding: 24px;
+}
+.catering-step__num {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--blush);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.catering-step h3 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+.catering-step p {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+#recipes.recipes-page__grid {
+  padding-top: 48px;
+  padding-bottom: 24px;
+}
+.recipes-page__shop {
+  padding-bottom: 104px;
+}
 .recipes__note {
   margin: 8px 0 0;
   font-size: 15px;

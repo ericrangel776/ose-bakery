@@ -1,7 +1,9 @@
 "use client";
 
-// #catering: preset event boxes. "Select" adds the template box straight to
+// Catering: preset event boxes. "Select" adds the template box straight to
 // the cart; "Customize" opens it in the builder. (prototype `sg`)
+// variant="home" is the home-page band (with a link to /catering);
+// variant="page" is the grid on /catering, under that page's own heading.
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,7 +13,8 @@ import { getTemplate, slotsTotal, templateSlots } from "@/lib/box";
 import { useStore } from "@/lib/store";
 import { Photo, Sprinkles } from "../decor";
 
-export default function Catering() {
+export default function Catering({ variant = "home" }: { variant?: "home" | "page" }) {
+  const onPage = variant === "page";
   const { addToCart, openCart } = useStore();
   const router = useRouter();
   const [added, setAdded] = useState<Record<string, boolean>>({});
@@ -37,13 +40,18 @@ export default function Catering() {
   };
 
   return (
-    <section id="catering" className="catering scallop-top">
-      <Sprinkles count={10} seed={7} edges />
+    <section id="catering" className={"catering" + (onPage ? " catering--page" : " scallop-top")}>
+      {!onPage && <Sprinkles count={10} seed={7} edges />}
       <div className="container catering__inner">
-        <div className="catering__intro">
-          <h2 className="section-title">Catering</h2>
-          <p className="lead">Big event? Start from one of these and change the flavors, colors and count to suit.</p>
-        </div>
+        {!onPage && (
+          <div className="catering__intro">
+            <h2 className="section-title">Catering</h2>
+            <p className="lead">
+              Big event? Start from one of these and change the flavors, colors and count to suit.{" "}
+              <Link href="/catering">Plan your event →</Link>
+            </p>
+          </div>
+        )}
         <div className="grid-3">
           {CATERING.map((c) => (
             <article key={c.id} className="catering-item card lift">

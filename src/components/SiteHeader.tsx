@@ -8,8 +8,8 @@ import { BagIcon, SearchIcon, UserIcon } from "./icons";
 const NAV = [
   { href: "/shop", label: "Shop" },
   { href: "/build", label: "Build a Box" },
-  { href: "/#catering", label: "Catering", hash: true },
-  { href: "/#recipes", label: "Recipes", hash: true },
+  { href: "/catering", label: "Catering" },
+  { href: "/recipes", label: "Recipes" },
 ];
 
 export function Logo() {
@@ -39,7 +39,7 @@ export default function SiteHeader() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={"navlink" + (!l.hash && active(l.href) ? " is-active" : "")}
+                className={"navlink" + (active(l.href) ? " is-active" : "")}
               >
                 {l.label}
               </Link>

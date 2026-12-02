@@ -44,6 +44,7 @@ Line numbers are in `reference/prototype-app.js`.
 | `/checkout` | `vg` 3355 (steps `su` 3352) | done (`src/components/checkout/CheckoutView.tsx`; `DELIVERY_FEE` in `data.ts`) |
 | `/login` | `kg` 4439 | done (`src/components/login/AuthPanel.tsx`; `?next=` limited to same-site paths by `safeNextPath`) |
 | `/account` | `Ng` 4670 | done (`src/components/account/AccountView.tsx`) |
+| `/catering`, `/recipes` | not in prototype (were home sections `sg`, `ig`) | added: page heroes + `variant="page"` on `Catering`/`Recipes`; `/recipes` also lists kits & supplies (`src/components/recipes/KitsAndSupplies.tsx`). Home keeps preview sections linking to them |
 | `/credits` | `yg` 4127 (list `Xd` 3957 is already `PHOTO_CREDITS` in `src/lib/photos.ts`) | done (server component in `src/app/credits/page.tsx`) |
 | `/admin` | `Cg` 4943 → gate `Qd` 4906, `Eg` 4946 (tabs `au` 4895), `Kr` 5154, `ou` 5165, `Pg` 5238, confirm `Fi` 4856 | done (`src/components/admin/`: `AdminGate`, `AdminDashboard`, `ConfirmButton`) |
 | `/admin/products/new`, `/admin/products/[id]` | `cu` 5406 → `Tg` 5409 | done (`src/components/admin/ProductEditor.tsx`) |

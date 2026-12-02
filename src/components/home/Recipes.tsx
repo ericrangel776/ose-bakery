@@ -1,6 +1,8 @@
 "use client";
 
-// #recipes: recipes (emailed) and DIY baking kits. (prototype `ig`)
+// Recipes (emailed) and DIY baking kits. (prototype `ig`)
+// variant="home" is the home-page section (with a link to /recipes);
+// variant="page" is the grid on /recipes, under that page's own heading.
 
 import Link from "next/link";
 import { RECIPES_AND_KITS } from "@/lib/data";
@@ -8,17 +10,20 @@ import { money } from "@/lib/format";
 import { useStore } from "@/lib/store";
 import { Photo } from "../decor";
 
-export default function Recipes() {
+export default function Recipes({ variant = "home" }: { variant?: "home" | "page" }) {
+  const onPage = variant === "page";
   const { addToCart } = useStore();
   return (
-    <section id="recipes" className="container home-section">
-      <div className="section-head">
-        <div>
-          <h2 className="section-title">Recipes &amp; baking kits</h2>
-          <p className="recipes__note">Recipes you buy arrive by email straight away.</p>
+    <section id="recipes" className={"container " + (onPage ? "recipes-page__grid" : "home-section")}>
+      {!onPage && (
+        <div className="section-head">
+          <div>
+            <h2 className="section-title">Recipes &amp; baking kits</h2>
+            <p className="recipes__note">Recipes you buy arrive by email straight away.</p>
+          </div>
+          <Link href="/recipes">Browse all</Link>
         </div>
-        <Link href="/shop?type=kits">Browse all</Link>
-      </div>
+      )}
       <div className="grid-4">
         {RECIPES_AND_KITS.map((r) => (
           <article key={r.id} className="recipe card lift">

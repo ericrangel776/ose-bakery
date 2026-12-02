@@ -9,13 +9,13 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
       ["Cookies", "/shop?type=cookies"],
       ["Cakes", "/shop?type=cakes"],
       ["Build a Box", "/build"],
-      ["Catering", "/#catering"],
+      ["Catering", "/catering"],
     ],
   },
   {
     title: "Bake",
     links: [
-      ["Recipes", "/#recipes"],
+      ["Recipes", "/recipes"],
       ["Baking kits", "/shop?type=kits"],
       ["Supplies", "/shop?type=supplies"],
     ],
