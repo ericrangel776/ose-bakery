@@ -766,6 +766,15 @@ select {
 .newsletter input::placeholder {
   color: #bfa79b;
 }
+.newsletter__note {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #cdebdc;
+}
+.newsletter__note--error {
+  color: #f7b9cd;
+}
 .newsletter button {
   min-height: 48px;
   padding: 0 24px;
@@ -1974,6 +1983,24 @@ a.snap:hover {
   border: 2px solid var(--ink);
   border-radius: 999px;
   font-weight: 700;
+}
+/* Search box in the shop toolbar; sized to sit next to the sort select. */
+.shop__search {
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+.shop__search input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 2px solid var(--line-strong);
+  padding: 0 18px;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+}
+.shop__search input:focus-visible {
+  border-color: var(--ink);
 }
 .shop__empty {
   border: 2px dashed var(--line-strong);
@@ -3565,6 +3592,14 @@ a.snap:hover {
   align-self: center;
   font-size: 14px;
   color: var(--ink-3);
+  /* It's a <button> (it toggles a note) styled to read as a text link. */
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  text-decoration: underline;
+}
+.auth__forgot:hover {
+  color: var(--pink-darker);
 }
 .auth__divider {
   display: flex;
@@ -3862,7 +3897,9 @@ a.snap:hover {
 }
 @media (max-width: 960px) {
   .admin__grid {
-    grid-template-columns: 1fr;
+    /* minmax(0, …) lets the column shrink below the orders table's width,
+       so the table scrolls inside .table-wrap instead of widening the page */
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .admin-card {

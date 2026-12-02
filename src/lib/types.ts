@@ -120,6 +120,8 @@ export interface Order {
   ship: number;
   tax: number;
   total: number;
+  /** Note for the card / cake top. Not in db/schema.sql yet: needs a customer_order column. */
+  giftMessage?: string;
 }
 
 export interface User {

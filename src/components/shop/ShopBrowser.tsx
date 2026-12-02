@@ -1,10 +1,11 @@
 "use client";
 
 // Shop filters sidebar + product grid. (prototype `ag`, sort options `lu`)
-// Reads ?type= with useSearchParams, so the page wraps this in <Suspense>.
+// Reads ?type=, ?q= (search text) and ?search (focus the search box, used by
+// the header's search icon) with useSearchParams, so the page wraps this in <Suspense>.
 
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ALLERGEN_LABELS, ALLERGENS, FLAVORS, PRODUCT_TYPES } from "@/lib/data";
 import { productCartLine } from "@/lib/products";
 import { useStore } from "@/lib/store";
@@ -30,39 +31,58 @@ const typesFromParam = (type: string | null): Toggles<ProductType> => (isProduct
 
 export default function ShopBrowser() {
   const { addToCart, openCart, allergies, toggleAllergy, clearAllergies, products } = useStore();
-  const typeParam = useSearchParams().get("type");
+  const params = useSearchParams();
+  const typeParam = params.get("type");
+  const queryParam = params.get("q") ?? "";
+  const wantsSearchFocus = params.has("search");
 
   const [types, setTypes] = useState(() => typesFromParam(typeParam));
   const [flavors, setFlavors] = useState<Toggles<string>>({});
   const [sort, setSort] = useState<SortKey>("best");
+  const [query, setQuery] = useState(queryParam);
+  const searchRef = useRef<HTMLInputElement>(null);
 
-  // When the URL's ?type= changes (e.g. clicking "Cakes" in the header while
-  // already on /shop), reset the type checkboxes to match. Adjusting state
+  // When the URL's ?type= or ?q= changes (e.g. clicking "Cakes" in the header
+  // while already on /shop), reset those filters to match. Adjusting state
   // during render like this avoids an extra render pass from useEffect.
-  const [prevTypeParam, setPrevTypeParam] = useState(typeParam);
-  if (typeParam !== prevTypeParam) {
-    setPrevTypeParam(typeParam);
+  const [prevParams, setPrevParams] = useState({ typeParam, queryParam });
+  if (typeParam !== prevParams.typeParam || queryParam !== prevParams.queryParam) {
+    setPrevParams({ typeParam, queryParam });
     setTypes(typesFromParam(typeParam));
+    setQuery(queryParam);
   }
+
+  // The header's search icon links to /shop?search=1: put the cursor in the box.
+  // (Focusing a DOM element is a side effect, so it belongs in an effect.)
+  useEffect(() => {
+    if (wantsSearchFocus) searchRef.current?.focus();
+  }, [wantsSearchFocus, params]);
 
   const clearAll = () => {
     setTypes({});
     setFlavors({});
+    setQuery("");
     clearAllergies();
   };
 
   const results = useMemo(() => {
     const anyType = Object.values(types).some(Boolean);
     const anyFlavor = Object.values(flavors).some(Boolean);
+    const q = query.trim().toLowerCase();
     return products
       .filter((p) => {
         if (p.available === false) return false;
         if (anyType && !types[p.type]) return false;
         if (anyFlavor && !flavors[p.flavor]) return false;
+        if (q) {
+          // Match the name, description or flavor ("red velvet", "lemon", "gluten-free"...).
+          const flavor = FLAVORS.find((f) => f.key === p.flavor)?.label ?? "";
+          if (![p.name, p.desc ?? "", flavor].some((text) => text.toLowerCase().includes(q))) return false;
+        }
         return !p.al.some((a) => allergies[a]); // hide anything on the allergy list
       })
       .sort((a, b) => SORTS[sort].compare(a, b, products));
-  }, [types, flavors, allergies, sort, products]);
+  }, [types, flavors, query, allergies, sort, products]);
 
   return (
     <main className="container shop">
@@ -124,6 +144,16 @@ export default function ShopBrowser() {
             <p aria-live="polite" className="shop__count">
               {results.length} {results.length === 1 ? "treat" : "treats"}
             </p>
+            <label className="shop__search">
+              <span className="sr-only">Search treats</span>
+              <input
+                ref={searchRef}
+                type="search"
+                placeholder="Search treats"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </label>
             <label className="shop__sort">
               Sort by
               <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
